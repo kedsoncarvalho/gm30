@@ -51,7 +51,7 @@ body.semhud #hud,body.semhud #hint{display:none}
           mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
 #bolhas{display:none}
 #bolhas i{position:absolute;border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,.14);transition:background-color 1.4s;will-change:transform}
-#livroWrap{position:absolute;left:50%;bottom:-2vh;height:86vh;transform-origin:50% 100%;aspect-ratio:1552/1030;transform:translateX(-50%);z-index:2;will-change:transform;perspective:1400px}
+#livroWrap{position:absolute;left:50%;bottom:-2vh;height:73vh;transform-origin:50% 100%;aspect-ratio:1552/1030;transform:translateX(-50%);z-index:2;will-change:transform;perspective:1400px}
 #livroTilt{position:absolute;inset:0;will-change:transform}
 #livroCanvas{width:100%;height:100%;display:block}
 #livroSombra{position:absolute;left:12%;right:12%;bottom:3.5%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.38),rgba(0,0,0,0));filter:blur(6px)}
@@ -261,18 +261,18 @@ body.semhud #hud,body.semhud #hint{display:none}
 .card.conjunto{width:min(140vh,84vw);background:#f5f6f9}
 .card.conjunto img{position:absolute;width:auto;filter:drop-shadow(0 16px 22px rgba(20,30,80,.16));will-change:transform}
 .ct,.gt{position:absolute;left:3vw;top:5vh;z-index:2}
-.ct h3,.gt h3,.card.peca h3{font-size:clamp(2.2rem,4.6vw,5.6rem);font-weight:800;letter-spacing:-.035em;line-height:.95;color:var(--tinta)}
+.ct h3,.gt h3,.card.peca h3{font-size:clamp(1.8rem,3.7vw,4.5rem);font-weight:800;letter-spacing:-.035em;line-height:.95;color:var(--tinta)}
 .ct span,.gt span{display:block;margin-top:1.2vh;font-size:clamp(1rem,1.5vw,1.8rem);font-weight:500;color:#5a6385}
 .card.peca{width:min(64vh,40vw);background:#f5f6f9;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6vh}
-.card.peca h3{position:absolute;left:2.4vw;top:5vh;font-size:clamp(2rem,3.6vw,4.4rem)}
+.card.peca h3{position:absolute;left:2.4vw;top:5vh;font-size:clamp(1.6rem,2.9vw,3.5rem)}
 .card.peca:after{content:"";position:absolute;left:2.4vw;top:3vh;width:3vw;height:5px;border-radius:5px;background:var(--pc)}
 .card.peca img{height:50vh;width:auto;max-width:86%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(20,30,80,.16));will-change:transform}
 .card.grupo{width:min(124vh,88vw);background:#fff}
 .gt{left:0;right:0;top:4.5vh;text-align:center;z-index:3}
 .gt i{display:none}
-.gt h3{color:#2B3990;font-size:clamp(1.8rem,3.2vw,3.9rem)}
+.gt h3{color:#2B3990;font-size:clamp(1.5rem,2.6vw,3.2rem)}
 .gt span{margin-top:.8vh;color:#5a6385}
-.gf{position:absolute;left:0;right:0;bottom:0;top:12vh;overflow:hidden}
+.gf{position:absolute;left:5%;right:5%;bottom:2vh;top:14vh;overflow:hidden}
 .gf img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;will-change:transform}
 #fim .pin{color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #fimMarcas{position:relative;z-index:2;display:flex;align-items:center;gap:3.4vw}
@@ -285,7 +285,7 @@ body.semhud #hud,body.semhud #hint{display:none}
 #fim p{margin-top:5vh;font-size:clamp(.9rem,1.2vw,1.3rem);opacity:.8;letter-spacing:.2em;text-transform:uppercase}
 
 @media (max-aspect-ratio:1/1){
-  #livroWrap{height:auto;width:118vw;bottom:8vh}
+  #livroWrap{height:auto;width:100vw;bottom:8vh}
   .hero{top:8vh}.hero h2{font-size:9vw}
   .hero p{left:6vw;right:6vw;width:auto;bottom:auto;top:34vh;position:absolute;text-align:center}.hero p:before{margin:0 auto 1.4vh}
   #capIdx{display:none}
@@ -638,7 +638,7 @@ function aplicaCap(i){
 // ---- livro: sequência de imagens (quadro exato, ida e volta suaves) ----
 const N_QUADROS=357, FPS=24, EXT='.avif';
 /* celular/tablet: quadros menores e um a cada dois (cabe na memória do Safari/iPhone) */
-const LEVE=matchMedia('(pointer: coarse)').matches || Math.min(screen.width,screen.height)<820 || /iPhone|iPad|Android/i.test(navigator.userAgent);
+const LEVE=/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (matchMedia('(pointer: coarse)').matches && !matchMedia('(hover: hover)').matches) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 const PASTA=LEVE?'assets/livro-m/':'assets/livro/', PASSO=LEVE?2:1;
 const N_CARREGAR=Math.ceil(N_QUADROS/PASSO);
 const cv=$('#livroCanvas'), ctx=cv.getContext('2d');
@@ -903,7 +903,7 @@ addEventListener('resize',montaLupas); addEventListener('load',montaLupas); setT
 H.trilho=(p,s)=>{
   const x=-(trackW-VW)*p;
   track.style.transform=`translateX(${x}px)`;
-  $$('.gf img',track).forEach(im=>{const r=im.parentNode.getBoundingClientRect(); const c=(r.left+r.width/2-VW/2)/VW; im.style.transform=`scale(1.06) translateX(${c*-3}%)`});
+  $$('.gf img',track).forEach(im=>{const r=im.parentNode.getBoundingClientRect(); const c=(r.left+r.width/2-VW/2)/VW; im.style.transform=`translateX(${c*-3}%)`});
   { const d=$('.card.destaque',track); if(d){ const r=d.getBoundingClientRect(); const v=cl(1-Math.abs(r.left)/(VW*.6));
       lupas.forEach((l,k)=>{const q=eo(cl(v*1.6-k*.12)); l.style.transform=`translate(-50%,-50%) scale(${q})`;});
       $('.dLin',d).style.opacity=eo(cl(v*1.4-.3)); } }
